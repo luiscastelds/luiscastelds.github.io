@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orca party invitation</title>
+<meta name="claude:search" content="A party invitation made to look like a real 1990s personal homepage about orcas. Gives the date, place, schedule, dress code and what to bring, with a button that copies an RSVP reply. Rippling blue water background, pixel WordArt, grainy animated GIF pictures of leaping orcas, a spinning globe, mouse sparkles and purple underlined headings. Retro web, GeoCities-style, killer whale invite.">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:0 8px;color-scheme:light;color:#0a2bb8;background:#8fbfe5 url(images/background-ripple.jpg);font:20px/1.2 "Times New Roman",Tinos,"Liberation Serif",Times,serif}
+h1,h2,h3,p,ul,figure{margin:0}
+img{display:block;max-width:100%;image-rendering:pixelated}
+main h2{font-size:18px;color:#6a1bb5;text-decoration:underline}
+ul{padding-left:42px}
+hr{border:0;border-top:1px solid #4a7db4;border-bottom:1px solid #c5e2f6;margin:12px 0}
+.lane{height:46px;position:relative;overflow:hidden;max-width:1000px;margin:4px auto 0}
+.lane img{position:absolute;left:0;top:2px;width:84px;transform:translateX(min(458px,38vw))}
+.go .lane img{animation:swim 17s linear infinite}
+@keyframes swim{0%{transform:translate(-90px,4px) rotate(-5deg)}12%{transform:translate(calc(-90px + .12*(min(100vw,1000px) + 100px)),0) rotate(5deg)}25%{transform:translate(calc(-90px + .25*(min(100vw,1000px) + 100px)),5px) rotate(-5deg)}37%{transform:translate(calc(-90px + .37*(min(100vw,1000px) + 100px)),0) rotate(5deg)}50%{transform:translate(calc(-90px + .5*(min(100vw,1000px) + 100px)),5px) rotate(-5deg)}62%{transform:translate(calc(-90px + .62*(min(100vw,1000px) + 100px)),0) rotate(5deg)}75%{transform:translate(calc(-90px + .75*(min(100vw,1000px) + 100px)),5px) rotate(-5deg)}87%{transform:translate(calc(-90px + .87*(min(100vw,1000px) + 100px)),0) rotate(5deg)}100%{transform:translate(calc(-90px + min(100vw,1000px) + 100px),4px) rotate(-5deg)}}
+.go .left figcaption::before,.go .dot::before{animation:glow 1.6s steps(3) infinite alternate}
+@keyframes glow{to{filter:brightness(1.7)}}
+.sp{position:fixed;z-index:9;width:9px;height:9px;margin:-4px;pointer-events:none;background:linear-gradient(currentColor,currentColor) 4px 0/1px 9px no-repeat,linear-gradient(currentColor,currentColor) 0 4px/9px 1px no-repeat,linear-gradient(currentColor,currentColor) 3px 3px/3px 3px no-repeat}
+
+header{text-align:center;padding:18px 0 4px}
+h1{font-size:37px;line-height:1.1;color:#0b2fae;text-shadow:2px 2px 1px #08185c99}
+.word{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:12px}
+.word .pic{flex:0 0 66px;border:3px double #dfeefa;outline:1px solid #44607e;background:#05070f}
+.word .art{width:min(100%,620px)}
+#stars{display:block;width:min(100%,780px);height:24px;margin:8px auto 0;image-rendering:pixelated}
+
+.page{display:grid;grid-template-columns:218px minmax(0,1fr) 132px;max-width:1000px;margin:auto;border:1px solid #4a7db4}
+aside{background:#2aa4da url(images/sidebar-foam.jpg);padding:10px 8px 24px;text-align:center;font-weight:700;color:#0a22b0}
+aside h2{font-size:19px;line-height:1.25}
+aside figure{margin-top:32px}
+aside img{margin:0 auto 14px}
+.left figcaption{text-align:left;padding-left:8px}
+.left figcaption::before,.dot::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:radial-gradient(circle at 35% 30%,#d8ffd8,#18a04a 45%,#04502a)}
+.dot::before{background:radial-gradient(circle at 35% 30%,#fff,#5b8fc4 45%,#1d4478);text-decoration:none}
+.left .bye figcaption{text-align:center;padding:0}.left .bye figcaption::before{display:none}
+.bevel{border:4px ridge #3fc3d8}
+main{border-inline:1px solid #4a7db4;padding:18px 14px 26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-bottom:22px}
+.big{font-size:23px;font-weight:700;color:#0a1f94}
+section{margin-bottom:14px}
+.c{text-align:center}
+.strip{display:flex;gap:5px;overflow:hidden;margin:4px 0 16px}.sw{display:block;width:112px;aspect-ratio:17/4;margin:0 auto 14px;background:url(images/orca-strip.gif) 0/100% 100%;image-rendering:pixelated}.go .sw{background-image:url(images/orca-strip-animated.gif)}
+.strip .sw{flex:0 0 86px;margin:0}
+.banner{width:min(100%,520px);margin:auto}
+button{font:18px "Times New Roman",Tinos,"Liberation Serif",Times,serif;color:#000;background:#c0c0c0;border:2px outset #f2f2f2;padding:8px 18px;min-height:44px;margin-top:10px;cursor:pointer}
+button:active{border-style:inset}button:focus-visible{outline:1px dotted #000;outline-offset:-6px}
+#said:not(:empty){margin-top:8px;overflow-wrap:anywhere}
+footer{text-align:center;font-size:16px;padding:16px 0 26px}
+@media(max-width:760px){
+ .page{grid-template-columns:1fr}
+ main{order:-1;border:0;border-bottom:1px solid #4a7db4}
+ aside{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:18px}
+ aside h2{flex:0 0 100%}aside h2 br{display:none}aside figure{margin:0;flex:0 1 150px}aside img{margin-bottom:8px}
+ .left figcaption{text-align:center;padding:0}
+}
+@media(max-width:560px){.two{grid-template-columns:1fr}.word .r,.word .l{display:none}h1{font-size:33px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Orca Birthday Party Invitation</h1>
+  <div class="word">
+    <img class="pic l" data-g="moon" src="images/moonlit-breach.gif" alt="">
+    <img class="art" data-g="word" src="images/invited-wordart.png" alt="You are invited to my party">
+    <img class="pic r" data-g="moon" src="images/moonlit-breach.gif" alt="">
+  </div>
+  <canvas id="stars" width="780" height="24" aria-hidden="true"></canvas>
+  <div class="lane" aria-hidden="true"><img src="images/swimming-orca.png" alt=""></div>
+</header>
+
+<div class="page">
+  <aside class="left">
+    <h2>Meet The Orcas</h2>
+    <figure><img data-g="magnus" src="images/magnus.gif" width="124" alt="An orca swimming in deep blue water"><figcaption>Kevin</figcaption></figure>
+    <figure><img data-g="pearl" src="images/pearl.gif" width="112" alt="Two orca fins in foggy water"><figcaption>Jerry</figcaption></figure>
+    <figure><img data-g="juneau" src="images/juneau.gif" width="118" alt="An orca diving underwater"><figcaption>Nelson</figcaption></figure>
+    <figure class="bye"><img data-g="fjord" src="images/fjord.gif" width="124" alt="A fin passing snowy mountains"><figcaption>hope to see you there</figcaption></figure>
+  </aside>
+
+  <main>
+    <!-- ===== CHANGE YOUR PARTY DETAILS HERE ===== -->
+    <div class="two">
+      <section>
+        <h2>When And Where</h2>
+        <p class="big" id="date">Tuesday, January 26, 2027 (esa semana) </p>
+        <p class="big" id="place" style="margin-top:8px">airbnb</p>
+        <p>en la playa?</p>
+      </section>
+      <section>
+        <h2>Are orcas real?</h2>
+        <ul style="margin-top:12px">
+          <li>Have you seen one?</li>
+          <li>African-American dolphins?</li>
+          <li>The one at Sea World is a paid dolphin.</li>
+        </ul>
+      </section>
+    </div>
+    <section>
+      <h2 class="dot">Plan</h2>
+      <p>Waro y artada en la playa hasta andar chulon y bravo.</p>
+    </section>
+    <div class="strip" aria-hidden="true"><i class="sw"></i><i class="sw"></i><i class="sw"></i><i class="sw"></i><i class="sw"></i><i class="sw"></i><i class="sw"></i></div>
+    <section>
+      <h2 class="dot">What to bring</h2>
+      <p>The will of drinking, waro y bajon.</p>
+    </section>
+    <hr>
+    <img class="banner" data-g="banner" src="images/party-banner.gif" alt="Orca Party Information: two orcas leaping at sunset">
+    <hr>
+    <section class="c">
+      <h2>RSVP</h2>
+      <p>Call or text me at <b>Highkey risky poner un numero aca</p>
+      <button id="go" type="button">Copy my reply</button>
+      <p id="said" role="status"></p>
+    </section>
+    <!-- ===== END OF PARTY DETAILS ===== -->
+  </main>
+
+  <aside>
+    <h2>Orca<br> Types</h2>
+    <figure><i class="sw" role="img" aria-label="An orca at the surface"></i><figcaption>Honestly nose </figcaption></figure>
+    <figure><img class="bevel" data-g="breach" src="images/breach.gif" width="112" alt="An orca breaching"><figcaption>Orca voladora</figcaption></figure>
+    <figure><img data-g="tail" src="images/tail.gif" width="112" alt="A tail fluke at dusk"><figcaption>Orcolona</figcaption></figure>
+    <figure><img data-g="globe" src="images/globe.png" width="56" alt="A globe"><figcaption>Found in every ocean</figcaption></figure>
+  </aside>
+</div>
+<footer>
+
+<script>
+{
+  const $=i=>document.getElementById(i),c=$('stars').getContext('2d'),cols=['#fff','#dfe9f7','#5d6f96','#8a86a8','#fff'];
+  const st=Array.from({length:95},(_,i)=>[(i*8.2+(i*37%11))|0,4+(i*53%16),i%4==0?3:i%3==0?2:1,cols[i*7%5],i*29%10]);
+  const draw=t=>{c.clearRect(0,0,780,24);for(const[x,y,s,k,p]of st){if((t+p)%10<3)continue;c.fillStyle=k;c.fillRect(x-s,y,s*2+1,1);c.fillRect(x,y-s,1,s*2+1)}};
+  // animated versions of the pictures; the page starts with the stills
+  const gifs={moon:'images/moonlit-breach-animated.gif',word:'images/invited-wordart-animated.gif',magnus:'images/magnus-animated.gif',pearl:'images/pearl-animated.gif',juneau:'images/juneau-animated.gif',fjord:'images/fjord-animated.gif',banner:'images/party-banner-animated.gif',breach:'images/breach-animated.gif',tail:'images/tail-animated.gif',globe:'images/globe-animated.gif'};
+  const pics=[...document.querySelectorAll('[data-g]')],still=pics.map(p=>p.src),root=document.documentElement;
+  let t=4,on=false,timer;draw(t);
+  const play=v=>{on=v;root.classList.toggle('go',v);pics.forEach((p,i)=>p.src=v?gifs[p.dataset.g]:still[i]);clearInterval(timer);if(v)timer=setInterval(()=>draw(++t),260);$('stop').textContent=v?'Stop animations':'Start animations'};
+  play(!matchMedia('(prefers-reduced-motion:reduce)').matches);
+  $('stop').addEventListener('click',()=>play(!on));
+  // sparkles that fall from the mouse, and burst from the reply button
+  const spark=(x,y,dx,dy)=>{const e=document.createElement('i');e.className='sp';e.style.cssText=`left:${x}px;top:${y}px;color:${cols[Math.random()*5|0]}`;document.body.append(e);e.animate([{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy}px)`,opacity:0}],{duration:900,easing:'steps(9)'}).onfinish=()=>e.remove()};
+  let last=0;
+  addEventListener('pointermove',e=>{if(!on||e.pointerType!='mouse'||e.timeStamp-last<45)return;last=e.timeStamp;spark(e.clientX+Math.random()*12-6,e.clientY+8,Math.random()*24-12,34+Math.random()*20)});
+  $('go').addEventListener('click',async()=>{
+    if(on){const b=$('go').getBoundingClientRect();for(let i=0;i<26;i++){const a=i/26*6.283,d=60+i%3*22;spark(b.x+b.width/2,b.y+b.height/2,Math.cos(a)*d*1.5,Math.sin(a)*d)}}
+    const m=`I'll be there! Orca party, ${$('date').textContent}, ${$('place').textContent}.`;
+    try{await navigator.clipboard.writeText(m);$('said').textContent='Copied! Now paste it in a text to me.'}
+    catch{$('said').textContent='Copy this: '+m}
+  });
+}
+</script>
+</body>
+</html>
