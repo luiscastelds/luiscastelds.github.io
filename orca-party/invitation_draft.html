@@ -300,17 +300,16 @@ footer{text-align:center;font-size:16px;padding:16px 0 26px}
   const pod=[...document.querySelectorAll('.left figure:not(.bye) figcaption')].map(e=>e.textContent.trim()).filter(Boolean);
   if(!pod.length)pod.push('The orca');
   const LIVES=3,ING=['rice','orca','avocado','roe','cucumber','wasabi'],LABEL=['Rice','Orca','Avocado','Roe','Pepino','Wasabi'];
-  const ROLLS=['Playa Roll','Bravo Roll','Chulon Roll','Waro Roll','Artada Roll','Bajon Roll'];
   const LOSE='titao fired you';
-  let mode='idle',t=0,made=0,cash=0,miss=0,s=null,fly=[],pops=[],drag=null,wait=0,overAt=0,seen=false,sound=false,ac,belt=0,mood=0,press=-1,pressAt=-9,guest='',lastRoll=-1;
+  let mode='idle',t=0,made=0,cash=0,miss=0,s=null,fly=[],pops=[],drag=null,wait=0,overAt=0,seen=false,sound=false,ac,belt=0,mood=0,press=-1,pressAt=-9,guest='';
   const rnd=n=>Math.random()*n|0;
   const beep=(f,to,d)=>{if(!sound)return;try{ac=ac||new AudioContext();const q=ac.createOscillator(),g=ac.createGain();q.type='square';q.frequency.setValueAtTime(f,ac.currentTime);q.frequency.exponentialRampToValueAtTime(to,ac.currentTime+d);g.gain.setValueAtTime(.05,ac.currentTime);g.gain.linearRampToValueAtTime(0,ac.currentTime+d);q.connect(g).connect(ac.destination);q.start();q.stop(ac.currentTime+d)}catch{}};
   const order=()=>{
     const want=[1,2+rnd(Math.min(4,1+made/3|0)),0,0,0,0],n=Math.min(3,1+rnd(1+Math.min(3,made/3|0)));
     [2,3,4,5].sort(()=>Math.random()-.5).slice(0,n).forEach(k=>want[k]=1+rnd(Math.min(3,1+(made/4|0))));
-    let r;do r=rnd(ROLLS.length);while(r===lastRoll);lastRoll=r;guest=pod[(made+miss)%pod.length];
+    guest=pod[(made+miss)%pod.length];
     // seconds this sushi takes to cross the belt: starts at 12, 7% less after each one you make, never under 2.4
-    s={want,got:[0,0,0,0,0,0],bits:[],x:-125,T:Math.max(2.4,12*.93**made),name:ROLLS[r],st:'open',a:0};mood=0
+    s={want,got:[0,0,0,0,0,0],bits:[],x:-125,T:Math.max(2.4,12*.93**made),st:'open',a:0};mood=0
   };
   const start=()=>{made=cash=miss=0;fly=[];pops=[];drag=null;wait=0;mode='run';order();beep(300,600,.12)};
   const pop=(x,y,m,f='#ffe14a')=>pops.push({x,y,m,f,l:1.1});
@@ -365,9 +364,9 @@ footer{text-align:center;font-size:16px;padding:16px 0 26px}
     // order ticket
     if(mode==='run'||mode==='pause'||mode==='over'){
       if(s&&mode!=='over'){
-        say(s.name,289,27,15,'#fff','center','#5a0f1c');say(guest+' wants:',289,46,12,'#5a2a18','center','');
+        say(guest+' wants:',289,27,15,'#fff','center','#5a0f1c');
         const l=s.want.map((n,i)=>[n,i]).filter(a=>a[0]),w=196/l.length;
-        l.forEach(([n,i],j)=>{const x=191+w*(j+.5),ok=s.got[i]===n;c.globalAlpha=ok?.4:1;put(ING[i],x,62);c.globalAlpha=1;say(ok?'OK':`${s.got[i]}/${n}`,x,85,13,ok?'#1d7a2c':'#a81c30','center','')})
+        l.forEach(([n,i],j)=>{const x=191+w*(j+.5),ok=s.got[i]===n;c.globalAlpha=ok?.4:1;put(ING[i],x,54);c.globalAlpha=1;say(ok?'OK':`${s.got[i]}/${n}`,x,78,14,ok?'#1d7a2c':'#a81c30','center','')})
       }
       say('$'+cash,196,101,13,'#1a1030','left','');say('X'.repeat(miss)+'-'.repeat(LIVES-miss),384,101,14,'#d0142c','right','')
     }
