@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orca party invitation</title>
-<meta name="claude:search" content="A party invitation made to look like a real 1990s personal homepage about orcas. Gives the date, place, schedule, dress code and what to bring, with a button that tells random orca facts. Rippling blue water background, pixel WordArt, grainy animated GIF pictures of leaping orcas, a spinning globe, mouse sparkles, purple underlined headings, and Orca Run, an endless runner game like the offline dinosaur one where an orca jumps over boats, and Orca Sushi, a conveyor belt sushi making game. Retro web, GeoCities-style, killer whale invite.">
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;padding:0 8px;color-scheme:light;color:#0a2bb8;background:#8fbfe5 url(images/background-ripple.jpg);font:20px/1.2 "Times New Roman",Tinos,"Liberation Serif",Times,serif}
@@ -43,6 +42,7 @@ main{border-inline:1px solid #4a7db4;padding:18px 14px 26px}
 .big{font-size:23px;font-weight:700;color:#0a1f94}
 section{margin-bottom:14px}
 .c{text-align:center}
+.beach{width:min(100%,210px);margin-top:10px;border:3px ridge #3fc3d8;image-rendering:auto}
 .naked{width:min(100%,380px);margin:10px auto 18px;image-rendering:auto;border:4px ridge #3fc3d8}.sw{display:block;width:112px;aspect-ratio:17/4;margin:0 auto 14px;background:url(images/orca-strip.gif) 0/100% 100%;image-rendering:pixelated}.go .sw{background-image:url(images/orca-strip-animated.gif)}
 .banner{width:min(100%,520px);margin:auto}
 button{font:18px "Times New Roman",Tinos,"Liberation Serif",Times,serif;color:#000;background:#c0c0c0;border:2px outset #f2f2f2;padding:8px 18px;min-height:44px;margin-top:10px;cursor:pointer}
@@ -86,6 +86,7 @@ footer{text-align:center;font-size:16px;padding:16px 0 26px}
         <p class="big" id="date">Tuesday, January 26, 2027 (esa semana) </p>
         <p class="big" id="place" style="margin-top:8px">airbnb</p>
         <p>en la playa?</p>
+        <img class="beach" data-g="beach" src="images/orca-beach.gif" alt="An orca in a birthday hat and sunglasses relaxing on a beach chair with a coconut drink">
       </section>
       <section>
         <h2>Are orcas real?</h2>
@@ -428,7 +429,7 @@ footer{text-align:center;font-size:16px;padding:16px 0 26px}
   const st=Array.from({length:95},(_,i)=>[(i*8.2+(i*37%11))|0,4+(i*53%16),i%4==0?3:i%3==0?2:1,cols[i*7%5],i*29%10]);
   const draw=t=>{c.clearRect(0,0,780,24);for(const[x,y,s,k,p]of st){if((t+p)%10<3)continue;c.fillStyle=k;c.fillRect(x-s,y,s*2+1,1);c.fillRect(x,y-s,1,s*2+1)}};
   // animated versions of the pictures; the page starts with the stills
-  const gifs={naked:'images/naked-orca-animated-2.gif',moon:'images/moonlit-breach-animated.gif',word:'images/invited-wordart-animated.gif',magnus:'images/magnus-animated.gif',pearl:'images/pearl-animated.gif',juneau:'images/juneau-animated.gif',fjord:'images/fjord-animated.gif',banner:'images/party-banner-animated.gif',breach:'images/breach-animated.gif',tail:'images/tail-animated.gif',globe:'images/globe-animated.gif'};
+  const gifs={beach:'images/orca-beach-animated.gif',naked:'images/naked-orca-animated-2.gif',moon:'images/moonlit-breach-animated.gif',word:'images/invited-wordart-animated.gif',magnus:'images/magnus-animated.gif',pearl:'images/pearl-animated.gif',juneau:'images/juneau-animated.gif',fjord:'images/fjord-animated.gif',banner:'images/party-banner-animated.gif',breach:'images/breach-animated.gif',tail:'images/tail-animated.gif',globe:'images/globe-animated.gif'};
   const pics=[...document.querySelectorAll('[data-g]')],still=pics.map(p=>p.src),root=document.documentElement;
   let t=4,on=false,timer;draw(t);
   const play=v=>{on=v;root.classList.toggle('go',v);pics.forEach((p,i)=>p.src=v?gifs[p.dataset.g]:still[i]);clearInterval(timer);if(v)timer=setInterval(()=>draw(++t),260);if($('stop'))$('stop').textContent=v?'Stop animations':'Start animations'};
