@@ -22,7 +22,7 @@ hr{border:0;border-top:1px solid #4a7db4;border-bottom:1px solid #c5e2f6;margin:
 .sp{position:fixed;z-index:9;width:9px;height:9px;margin:-4px;pointer-events:none;background:linear-gradient(currentColor,currentColor) 4px 0/1px 9px no-repeat,linear-gradient(currentColor,currentColor) 0 4px/9px 1px no-repeat,linear-gradient(currentColor,currentColor) 3px 3px/3px 3px no-repeat}
 
 header{text-align:center;padding:18px 0 4px}
-h1{font-size:37px;line-height:1.1;color:#0b2fae;text-shadow:2px 2px 1px #08185c99}
+h1{line-height:0}
 .word{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:12px}
 .word .pic{flex:0 0 66px;border:3px double #dfeefa;outline:1px solid #44607e;background:#05070f}
 .word .art{width:min(100%,620px)}
@@ -43,8 +43,7 @@ main{border-inline:1px solid #4a7db4;padding:18px 14px 26px}
 .big{font-size:23px;font-weight:700;color:#0a1f94}
 section{margin-bottom:14px}
 .c{text-align:center}
-.strip{display:flex;gap:5px;overflow:hidden;margin:4px 0 16px}.sw{display:block;width:112px;aspect-ratio:17/4;margin:0 auto 14px;background:url(images/orca-strip.gif) 0/100% 100%;image-rendering:pixelated}.go .sw{background-image:url(images/orca-strip-animated.gif)}
-.strip .sw{flex:0 0 86px;margin:0}
+.naked{width:min(100%,520px);margin:10px auto 18px;border:4px ridge #3fc3d8}.sw{display:block;width:112px;aspect-ratio:17/4;margin:0 auto 14px;background:url(images/orca-strip.gif) 0/100% 100%;image-rendering:pixelated}.go .sw{background-image:url(images/orca-strip-animated.gif)}
 .banner{width:min(100%,520px);margin:auto}
 button{font:18px "Times New Roman",Tinos,"Liberation Serif",Times,serif;color:#000;background:#c0c0c0;border:2px outset #f2f2f2;padding:8px 18px;min-height:44px;margin-top:10px;cursor:pointer}
 button:active{border-style:inset}button:focus-visible{outline:1px dotted #000;outline-offset:-6px}
@@ -56,15 +55,14 @@ footer{text-align:center;font-size:16px;padding:16px 0 26px}
  aside h2{flex:0 0 100%}aside h2 br{display:none}aside figure{margin:0;flex:0 1 150px}aside img{margin-bottom:8px}
  .left figcaption{text-align:center;padding:0}
 }
-@media(max-width:560px){.two{grid-template-columns:1fr}.word .r,.word .l{display:none}h1{font-size:33px}}
+@media(max-width:560px){.two{grid-template-columns:1fr}.word .r,.word .l{display:none}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Orca Birthday Party Invitation</h1>
   <div class="word">
     <img class="pic l" data-g="moon" src="images/moonlit-breach.gif" alt="">
-    <img class="art" data-g="word" src="images/invited-wordart.png" alt="You are invited to my party">
+    <h1><img class="art" data-g="word" src="images/invited-wordart.png" alt="You are invited to my party"></h1>
     <img class="pic r" data-g="moon" src="images/moonlit-breach.gif" alt="">
   </div>
   <canvas id="stars" width="780" height="24" aria-hidden="true"></canvas>
@@ -102,7 +100,7 @@ footer{text-align:center;font-size:16px;padding:16px 0 26px}
       <h2 class="dot">Plan</h2>
       <p>Waro y artada en la playa hasta andar chulon y bravo.</p>
     </section>
-    <div class="strip" aria-hidden="true"><i class="sw"></i><i class="sw"></i><i class="sw"></i><i class="sw"></i><i class="sw"></i><i class="sw"></i><i class="sw"></i></div>
+    <img class="naked" data-g="naked" src="images/naked-orca.gif" alt="An angry orca on the beach covering himself with a small fish while a seagull flies off with his shorts and a crab takes photos">
     <section>
       <h2 class="dot">What to bring</h2>
       <p>The will of drinking, waro y bajon.</p>
@@ -112,22 +110,17 @@ footer{text-align:center;font-size:16px;padding:16px 0 26px}
     <hr>
     <!-- ===== RANDOM ORCA FACTS ===== -->
     <style>
-    .tip{max-width:520px;margin:0 auto;background:#c0c0c0;border:3px outset #f2f2f2;padding:3px;color:#000;text-align:left}
-    .tip h2{margin:0;padding:4px 8px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:700 15px Arial,Helvetica,sans-serif;text-decoration:none}
-    .tip>div{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px inset #f2f2f2;margin:6px;padding:12px;min-height:178px}
-    .tip img{flex:0 0 92px;width:92px;border:2px inset #f2f2f2}
-    .tip b{display:block;font-size:22px;margin-bottom:6px}
-    .tip>p{text-align:center;padding:0 6px 8px}
-    .tip button,.tip a{display:inline-block;margin:0;min-width:200px;min-height:44px;padding:9px 18px;font:18px/22px "Times New Roman",Tinos,"Liberation Serif",Times,serif;color:#000;background:#c0c0c0;border:2px outset #f2f2f2;text-decoration:none;text-align:center;cursor:pointer}
+    .tip{text-align:center}
+    .tip p{max-width:500px;margin:8px auto 0}
+    .tip .say{min-height:100px}
+    .tip .say b{display:block;font-size:23px;color:#0a1f94;margin-bottom:4px}
+    .tip button,.tip a{display:inline-block;margin:0;min-width:200px;min-height:44px;padding:9px 18px;font:18px/22px "Times New Roman",Tinos,"Liberation Serif",Times,serif;color:#000;background:#c0c0c0;border:2px outset #f2f2f2;text-decoration:none;cursor:pointer}
     .tip a:active{border-style:inset}.tip a:focus-visible{outline:1px dotted #000;outline-offset:-6px}
     .tip [hidden]{display:none}
     </style>
     <section class="tip">
-      <h2>orcafacts.exe</h2>
-      <div>
-        <img data-g="breach" src="images/breach.gif" alt="">
-        <p aria-live="polite"><b id="factTop">Did you know?</b><span id="fact">There is a lot to know about orcas. Press the button.</span></p>
-      </div>
+      <h2>Orca Facts</h2>
+      <p class="say" aria-live="polite"><b id="factTop">Did you know?</b><span id="fact">There is a lot to know about orcas. Press the button.</span></p>
       <p><button id="go" type="button">Tell me a random orca fact</button><a id="roll" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener" hidden>Tell me another</a></p>
     </section>
     <!-- ===== END OF RANDOM ORCA FACTS ===== -->
@@ -435,7 +428,7 @@ footer{text-align:center;font-size:16px;padding:16px 0 26px}
   const st=Array.from({length:95},(_,i)=>[(i*8.2+(i*37%11))|0,4+(i*53%16),i%4==0?3:i%3==0?2:1,cols[i*7%5],i*29%10]);
   const draw=t=>{c.clearRect(0,0,780,24);for(const[x,y,s,k,p]of st){if((t+p)%10<3)continue;c.fillStyle=k;c.fillRect(x-s,y,s*2+1,1);c.fillRect(x,y-s,1,s*2+1)}};
   // animated versions of the pictures; the page starts with the stills
-  const gifs={moon:'images/moonlit-breach-animated.gif',word:'images/invited-wordart-animated.gif',magnus:'images/magnus-animated.gif',pearl:'images/pearl-animated.gif',juneau:'images/juneau-animated.gif',fjord:'images/fjord-animated.gif',banner:'images/party-banner-animated.gif',breach:'images/breach-animated.gif',tail:'images/tail-animated.gif',globe:'images/globe-animated.gif'};
+  const gifs={naked:'images/naked-orca-animated.gif',moon:'images/moonlit-breach-animated.gif',word:'images/invited-wordart-animated.gif',magnus:'images/magnus-animated.gif',pearl:'images/pearl-animated.gif',juneau:'images/juneau-animated.gif',fjord:'images/fjord-animated.gif',banner:'images/party-banner-animated.gif',breach:'images/breach-animated.gif',tail:'images/tail-animated.gif',globe:'images/globe-animated.gif'};
   const pics=[...document.querySelectorAll('[data-g]')],still=pics.map(p=>p.src),root=document.documentElement;
   let t=4,on=false,timer;draw(t);
   const play=v=>{on=v;root.classList.toggle('go',v);pics.forEach((p,i)=>p.src=v?gifs[p.dataset.g]:still[i]);clearInterval(timer);if(v)timer=setInterval(()=>draw(++t),260);if($('stop'))$('stop').textContent=v?'Stop animations':'Start animations'};
