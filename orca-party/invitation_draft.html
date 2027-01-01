@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orca party invitation</title>
-<meta name="claude:search" content="A party invitation made to look like a real 1990s personal homepage about orcas. Gives the date, place, schedule, dress code and what to bring, with a button that copies an RSVP reply. Rippling blue water background, pixel WordArt, grainy animated GIF pictures of leaping orcas, a spinning globe, mouse sparkles, purple underlined headings, and Orca Run, an endless runner game like the offline dinosaur one where an orca jumps over boats, and Orca Sushi, a conveyor belt sushi making game. Retro web, GeoCities-style, killer whale invite.">
+<meta name="claude:search" content="A party invitation made to look like a real 1990s personal homepage about orcas. Gives the date, place, schedule, dress code and what to bring, with a button that tells random orca facts. Rippling blue water background, pixel WordArt, grainy animated GIF pictures of leaping orcas, a spinning globe, mouse sparkles, purple underlined headings, and Orca Run, an endless runner game like the offline dinosaur one where an orca jumps over boats, and Orca Sushi, a conveyor belt sushi making game. Retro web, GeoCities-style, killer whale invite.">
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;padding:0 8px;color-scheme:light;color:#0a2bb8;background:#8fbfe5 url(images/background-ripple.jpg);font:20px/1.2 "Times New Roman",Tinos,"Liberation Serif",Times,serif}
@@ -48,7 +48,6 @@ section{margin-bottom:14px}
 .banner{width:min(100%,520px);margin:auto}
 button{font:18px "Times New Roman",Tinos,"Liberation Serif",Times,serif;color:#000;background:#c0c0c0;border:2px outset #f2f2f2;padding:8px 18px;min-height:44px;margin-top:10px;cursor:pointer}
 button:active{border-style:inset}button:focus-visible{outline:1px dotted #000;outline-offset:-6px}
-#said:not(:empty){margin-top:8px;overflow-wrap:anywhere}
 footer{text-align:center;font-size:16px;padding:16px 0 26px}
 @media(max-width:760px){
  .page{grid-template-columns:1fr}
@@ -111,12 +110,27 @@ footer{text-align:center;font-size:16px;padding:16px 0 26px}
     <hr>
     <img class="banner" data-g="banner" src="images/party-banner.gif" alt="An orca in a birthday hat blowing a party horn while two orcas leap at sunset">
     <hr>
-    <section class="c">
-      <h2>RSVP</h2>
-      <p>Call or text me at <b>Highkey risky poner un numero aca</b></p>
-      <button id="go" type="button">Copy my reply</button>
-      <p id="said" role="status"></p>
+    <!-- ===== RANDOM ORCA FACTS ===== -->
+    <style>
+    .tip{max-width:520px;margin:0 auto;background:#c0c0c0;border:3px outset #f2f2f2;padding:3px;color:#000;text-align:left}
+    .tip h2{margin:0;padding:4px 8px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:700 15px Arial,Helvetica,sans-serif;text-decoration:none}
+    .tip>div{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px inset #f2f2f2;margin:6px;padding:12px;min-height:178px}
+    .tip img{flex:0 0 92px;width:92px;border:2px inset #f2f2f2}
+    .tip b{display:block;font-size:22px;margin-bottom:6px}
+    .tip>p{text-align:center;padding:0 6px 8px}
+    .tip button,.tip a{display:inline-block;margin:0;min-width:200px;min-height:44px;padding:9px 18px;font:18px/22px "Times New Roman",Tinos,"Liberation Serif",Times,serif;color:#000;background:#c0c0c0;border:2px outset #f2f2f2;text-decoration:none;text-align:center;cursor:pointer}
+    .tip a:active{border-style:inset}.tip a:focus-visible{outline:1px dotted #000;outline-offset:-6px}
+    .tip [hidden]{display:none}
+    </style>
+    <section class="tip">
+      <h2>orcafacts.exe</h2>
+      <div>
+        <img data-g="breach" src="images/breach.gif" alt="">
+        <p aria-live="polite"><b id="factTop">Did you know?</b><span id="fact">There is a lot to know about orcas. Press the button.</span></p>
+      </div>
+      <p><button id="go" type="button">Tell me a random orca fact</button><a id="roll" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener" hidden>Tell me another</a></p>
     </section>
+    <!-- ===== END OF RANDOM ORCA FACTS ===== -->
     <!-- ===== END OF PARTY DETAILS ===== -->
   </main>
 
@@ -427,15 +441,80 @@ footer{text-align:center;font-size:16px;padding:16px 0 26px}
   const play=v=>{on=v;root.classList.toggle('go',v);pics.forEach((p,i)=>p.src=v?gifs[p.dataset.g]:still[i]);clearInterval(timer);if(v)timer=setInterval(()=>draw(++t),260);if($('stop'))$('stop').textContent=v?'Stop animations':'Start animations'};
   play(!matchMedia('(prefers-reduced-motion:reduce)').matches);
   $('stop')?.addEventListener('click',()=>play(!on));
-  // sparkles that fall from the mouse, and burst from the reply button
+  // sparkles that fall from the mouse, and burst from the fact button
   const spark=(x,y,dx,dy)=>{const e=document.createElement('i');e.className='sp';e.style.cssText=`left:${x}px;top:${y}px;color:${cols[Math.random()*5|0]}`;document.body.append(e);e.animate([{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy}px)`,opacity:0}],{duration:900,easing:'steps(9)'}).onfinish=()=>e.remove()};
   let last=0;
   addEventListener('pointermove',e=>{if(!on||e.pointerType!='mouse'||e.timeStamp-last<45)return;last=e.timeStamp;spark(e.clientX+Math.random()*12-6,e.clientY+8,Math.random()*24-12,34+Math.random()*20)});
-  $('go').addEventListener('click',async()=>{
-    if(on){const b=$('go').getBoundingClientRect();for(let i=0;i<26;i++){const a=i/26*6.283,d=60+i%3*22;spark(b.x+b.width/2,b.y+b.height/2,Math.cos(a)*d*1.5,Math.sin(a)*d)}}
-    const m=`I'll be there! Orca party, ${$('date').textContent.trim()}, ${$('place').textContent.trim()}.`;
-    try{await navigator.clipboard.writeText(m);$('said').textContent='Copied! Now paste it in a text to me.'}
-    catch{$('said').textContent='Copy this: '+m}
+  // ----- RANDOM ORCA FACTS: add or remove lines here -----
+  const facts=[
+    "Orcas are the biggest members of the dolphin family.",
+    "A male's back fin can grow to about 6 feet tall. That's taller than most of the guests.",
+    "No two orcas have the same fin and back markings. Scientists use them like fingerprints.",
+    "Orcas live in every ocean, from the Arctic to Antarctica.",
+    "Each family group has its own calls, a bit like an accent.",
+    "Orcas are one of the very few animals that go through menopause.",
+    "Grandmothers often lead the family and help everyone find food.",
+    "In some groups, sons stay with their mom for their whole life.",
+    "Orcas sleep with half of their brain at a time.",
+    "Orcas have to decide to take every single breath.",
+    "Baby orcas are born with orange-tinted patches that turn white later.",
+    "A newborn orca is already about 8 feet long.",
+    "An orca can be pregnant for about a year and a half.",
+    "No wild orca is known to have ever killed a person.",
+    "Some orcas swim side by side to make a wave that washes seals off the ice.",
+    "In Argentina, some orcas throw themselves onto the beach to grab sea lions, then wiggle back in.",
+    "Orcas in New Zealand hunt stingrays.",
+    "Orcas hunt great white sharks, and often eat just the liver.",
+    "Two shark-hunting orcas in South Africa are named Port and Starboard because their fins flop in opposite directions.",
+    "In 1987, orcas near Seattle started wearing dead salmon on their heads. Nobody is sure why.",
+    "Since 2020, orcas near Spain and Portugal have been breaking the rudders off sailboats.",
+    "An orca can sprint at around 30 miles per hour.",
+    "Orca teeth can be about 4 inches long.",
+    "The big white patch is not the eye. The real eye is small and sits just in front of it.",
+    "The name Orcinus is linked to Orcus, a Roman god of the underworld.",
+    "Groups of orcas have been seen taking down blue whales, the biggest animals ever.",
+    "Orcas find food by making clicks and listening for the echo.",
+    "Some orcas eat only fish and others hunt mammals. They share the same water and ignore each other.",
+    "Orcas that hunt seals stay very quiet, because seals can hear them coming.",
+    "Some fish-eating orcas are so picky that they mostly want Chinook salmon.",
+    "The longest orca ever measured was about 32 feet.",
+    "One rare type of orca has such a tiny eye patch that it looks like a different animal.",
+    "Some Antarctic orcas look yellow because tiny algae grow on their skin.",
+    "Antarctic orcas take quick trips to warm water, probably to shed their old skin.",
+    "An orca called Old Tom helped whalers hunt in Eden, Australia. His skeleton is in a museum there.",
+    "Some female orcas are thought to live past 80.",
+    "Orcas have belly buttons.",
+    "Nothing in the ocean hunts adult orcas.",
+    "Some orcas in Canada visit certain beaches just to rub their bellies on the smooth stones.",
+    "When an orca sticks its head straight up to look around, it's called spyhopping.",
+    "Fins that flop over are common in captive males and rare in the wild.",
+    "An orca's brain can weigh more than 12 pounds. Yours is about 3.",
+    "Orcas in Norway herd herring into a ball, then slap them with their tails.",
+    "Orcas share their food with family, even when they caught it themselves.",
+    "An orca in France named Wikie learned to copy human words like hello.",
+    "Wild orcas have been seen offering food to people.",
+    "Some orcas use pieces of kelp to rub each other, like a massage.",
+    "A big orca can eat hundreds of pounds of food in a day.",
+    "Their black backs and white bellies make them hard to spot from above and from below.",
+    "Orcas sometimes swim past the Pacific coast of Central America. Keep your eyes open.",
+    "Sailors used to call them whale killers. The name probably got flipped around over time.",
+    "Orcas are warm-blooded and wear a thick layer of fat to stay warm."
+  ];
+  const go=$('go'),rollBtn=$('roll');let bag=[],told=0,prev;
+  const burst=b=>{if(!on)return;const r=b.getBoundingClientRect();for(let i=0;i<26;i++){const a=i/26*6.283,d=60+i%3*22;spark(r.x+r.width/2,r.y+r.height/2,Math.cos(a)*d*1.5,Math.sin(a)*d)}};
+  const swap=(a,b)=>{a.hidden=true;b.hidden=false;b.focus({preventScroll:true})};
+  go.addEventListener('click',()=>{
+    burst(go);
+    // every fact comes up once before any repeats
+    if(!bag.length){bag=facts.map((_,i)=>i);for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}if(bag[bag.length-1]===prev)bag.reverse()}
+    prev=bag.pop();told++;
+    $('factTop').textContent='Did you know?';$('fact').textContent=facts[prev];go.textContent='Tell me another';
+    if(told===2)swap(go,rollBtn); // the third one is a rick roll
+  });
+  rollBtn.addEventListener('click',()=>{
+    burst(rollBtn);told++;
+    $('factTop').textContent='Orca fact #3:';$('fact').textContent='Orcas would never fall for a rick roll. You just did.';
+    setTimeout(()=>swap(rollBtn,go),300)
   });
 }
 </script>
